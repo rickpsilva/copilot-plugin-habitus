@@ -1,0 +1,11 @@
+{
+  "name": "copilot-plugin-habitus",
+  "version": "0.2.0",
+  "description": "Copilot customization plugin (agents, skills, instructions, prompts, MCP config) for the Habitus project",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "author": "HabitusCond Team",
+  "license": "MIT"
+}
