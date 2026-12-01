@@ -41,6 +41,14 @@ test('agent MCP tool namespaces match configured servers', () => {
   }
 });
 
+test('agents avoid the search alias that exposes the reserved file_search tool', () => {
+  for (const file of agentFiles) {
+    const tools = read(`agents/${file}`).match(/^tools:\s*\[([^\]]*)\]$/m)[1].split(',').map((value) => value.trim());
+    assert.ok(!tools.includes('search'), `${file} must list search tools explicitly`);
+    assert.ok(!tools.includes('search/fileSearch'), `${file} must not use fileSearch`);
+  }
+});
+
 test('requirements agent can execute validation', () => {
   assert.match(read('agents/requirements-architect.agent.md'), /^tools:.*\bexecute\b/m);
 });

@@ -34,6 +34,7 @@ copilot plugin install ./copilot-plugin-habitus
 - Install the local folder with **Chat: Install Plugin Source**, or register it with `chat.pluginLocations` while developing. Select the Copilot harness and start a fresh session after changes.
 - Confirm the plugin and its agents are enabled in **Chat: Open Customizations**. Test a small, read-only delegation to `Requirements Architect` and inspect the subagent's tool activity.
 - The orchestrator's `agents` allowlist applies to the Local harness only. Copilot uses native delegation and does not enforce that allowlist; the pipeline instructions still name the intended agents.
+- Agents list `search/codebase`, `search/textSearch` and `search/listDirectory` instead of the `search` alias: the alias exposes `file_search`, which the model API rejects (`400 Invalid Value: 'tools' ... reserved namespace 'file_search'`).
 - If a request fails with HTTP 400, inspect the exact provider error and selected model/tool inventory; agent discovery alone does not establish that the model accepts the advertised tools. Retry in a fresh session after updating the plugin, and include the error and harness/model when reporting a failure.
 - `.github/copilot-instructions.md`, `.github/instructions/`, and `.github/prompts/` are VS Code customizations.
 - Root-level `agents/` and `skills/` follow the official Copilot CLI plugin structure.

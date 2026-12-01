@@ -1,7 +1,7 @@
 ---
 description: "Use to run the full Habitus delivery pipeline end-to-end: requirements, solution design, backend implementation, frontend implementation, and testing/validation, delegating each stage to the specialized agent in strict order."
 name: "Orchestrator"
-tools: [read, edit, search, execute, agent, todo]
+tools: [read, edit, search/codebase, search/textSearch, search/listDirectory, execute, agent, todo]
 agents: ["Requirements Architect", "Fullstack Code Analyst", "Senior .NET Developer", "UX Frontend Designer", "Bug Hunter"]
 ---
 
