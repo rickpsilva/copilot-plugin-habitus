@@ -11,7 +11,7 @@ Ensure every backend behavior change ships with focused, reliable unit tests.
 
 ## Conventions
 
-- Tests live in `habitus/tests/Habitus.Tests` (unit) or `habitus/tests/Habitus.Api.IntegrationTests` (integration).
+- Tests live in `tests/Habitus.Tests` (unit) or `tests/Habitus.Api.IntegrationTests` (integration).
 - Name tests `MethodName_State_ExpectedBehavior`.
 - Follow Arrange-Act-Assert (AAA), one logical assertion focus per test.
 - Mock dependencies (repositories, external services) instead of hitting real infrastructure in unit tests.
@@ -28,7 +28,7 @@ Ensure every backend behavior change ships with focused, reliable unit tests.
 
 1. Identify the class/method under test and its dependencies.
 2. Write/extend tests covering the list above.
-3. Run `dotnet test habitus/src/Habitus.slnx` and fix failures.
+3. Run `dotnet test src/Habitus.slnx` and fix failures.
 4. Report any coverage gaps that require follow-up.
 
 ## Output

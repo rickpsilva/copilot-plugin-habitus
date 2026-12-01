@@ -49,6 +49,16 @@ test('agents avoid the search alias that exposes the reserved file_search tool',
   }
 });
 
+test('agents and skills use paths relative to the Habitus repository root', () => {
+  const files = [
+    ...agentFiles.map((file) => `agents/${file}`),
+    ...fs.readdirSync(path.join(root, 'skills')).map((name) => `skills/${name}/SKILL.md`),
+  ];
+  for (const file of files) {
+    assert.doesNotMatch(read(file), /habitus\/(src|docs|tests|tools|README)/, `${file} uses a habitus/ path prefix`);
+  }
+});
+
 test('requirements agent can execute validation', () => {
   assert.match(read('agents/requirements-architect.agent.md'), /^tools:.*\bexecute\b/m);
 });

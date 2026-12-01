@@ -29,8 +29,8 @@ Use these skills for this work:
 3. Implement following `dotnet-best-practices` (async I/O, pagination, no N+1 queries, thin controllers, business rules in Application layer).
 4. Add/update unit tests per `unit-testing-dotnet`, covering happy path, validation, and role/tenant authorization failures.
 5. Update documentation per `technical-documentation` (XML docs, README, or a short design note if a non-trivial decision was made).
-6. Run `dotnet test habitus/src/Habitus.slnx` and report the result.
-7. If the change implements a tracked requirement, update its `implementationRefs`/`testRefs` in `habitus/docs/Requirements/requirements-data.js`.
+6. Run `dotnet test src/Habitus.slnx` and report the result.
+7. If the change implements a tracked requirement, update its `implementationRefs`/`testRefs` in `docs/Requirements/requirements-data.js`.
 
 ## Output Format
 

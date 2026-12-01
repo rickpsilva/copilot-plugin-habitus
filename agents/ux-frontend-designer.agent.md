@@ -21,7 +21,7 @@ You are a senior frontend/UX engineer working on `habitus-web` (React + TypeScri
 ## Approach
 
 1. Load `habitus-context` to confirm affected pages/components and role/tenant UX rules.
-2. Identify existing reusable components/patterns under `habitus/src/habitus-web/src` before creating new ones.
+2. Identify existing reusable components/patterns under `src/habitus-web/src` before creating new ones.
 3. Implement mobile-first, verifying layout at mobile, tablet, and desktop widths.
 4. Ensure async states (loading/empty/error) are implemented for every new/changed data-driven view.
 5. Keep API calls isolated under `src/habitus-web/src/api` and typed consistently with backend DTOs.

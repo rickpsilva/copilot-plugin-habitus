@@ -45,8 +45,8 @@ Each requirement is one entry with these fields:
 3. Assign an `id` following the schema; check `relatedRequirements` for conflicts/duplicates.
 4. Fill every field; do not leave `acceptanceCriteria` empty.
 5. If architecture-level, add/update a Mermaid diagram (`diagram` field) — container/component diagram for structure, sequence diagram for flows, ER diagram for data model changes.
-6. Update `habitus/docs/Requirements/requirements-data.js` (append/edit the entry in the `REQUIREMENTS` array).
-7. If `habitus/docs/Requirements/index.html` does not exist yet, copy it and `requirements-data.js` from [./assets/index.template.html](./assets/index.template.html) and [./assets/requirements-data.template.js](./assets/requirements-data.template.js).
+6. Update `docs/Requirements/requirements-data.js` (append/edit the entry in the `REQUIREMENTS` array).
+7. If `docs/Requirements/index.html` does not exist yet, copy it and `requirements-data.js` from [./assets/index.template.html](./assets/index.template.html) and [./assets/requirements-data.template.js](./assets/requirements-data.template.js).
 8. Update `implementationRefs`/`testRefs` as later pipeline stages produce code and tests (traceability must stay current, not just at creation time).
 
 ## Output
