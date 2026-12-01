@@ -2,7 +2,7 @@
 
 This workspace is a Copilot customization plugin built to help develop the **Habitus** application: a multi-condominium management platform with a .NET 10 API backend, a React frontend, and PostgreSQL.
 
-It is designed to be opened **alongside the `habitus` repository** (as a sibling folder). Agents in this plugin read and edit files under the `habitus` folder; this plugin folder only holds the Copilot customization assets (agents, skills, instructions, prompts, MCP config).
+It is designed to be opened **alongside the `habitus` repository** (as a sibling folder). Agents in this plugin read and edit files under the `habitus` folder; this plugin folder only holds the Copilot customization assets (agents, skills, instructions, prompts).
 
 The folder layout follows the official [Copilot CLI plugin structure](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#plugin-structure): `agents/` and `skills/` live at the plugin root (declared in `plugin.json`), not under `.github/`. Only VS Code-specific assets (`copilot-instructions.md`, `instructions/`, `prompts/`) stay under `.github/`, since those are not part of the CLI plugin component schema.
 
@@ -33,7 +33,6 @@ The folder layout follows the official [Copilot CLI plugin structure](https://do
 - CLI plugin manifest: `plugin.json` (points at the paths below; required for `copilot plugin install`)
 - Custom agents: `agents/`
 - Reusable skills: `skills/`
-- MCP servers: `.mcp.json` (referenced from `plugin.json`)
 - File-scoped instructions (VS Code only, not a CLI plugin component): `.github/instructions/`
 - Reusable prompts (VS Code only, not a CLI plugin component): `.github/prompts/`
 

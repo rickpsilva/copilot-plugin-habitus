@@ -27,18 +27,9 @@ test('orchestrator delegates to declared agent names', () => {
   }
 });
 
-test('agent MCP tool namespaces match configured servers', () => {
-  const servers = JSON.parse(read('.mcp.json')).servers;
-  for (const file of agentFiles) {
-    const tools = read(`agents/${file}`).match(/^tools:\s*\[([^\]]*)\]$/m);
-    assert.ok(tools, `${file} must declare tools`);
-    for (const tool of tools[1].split(',').map((value) => value.trim())) {
-      if (tool.endsWith('/*')) {
-        const server = tool.slice(0, -2);
-        assert.ok(Object.hasOwn(servers, server), `${file}: unknown MCP server ${server}`);
-      }
-    }
-  }
+test('plugin does not ship an MCP config that the runtime rejects', () => {
+  assert.ok(!fs.existsSync(path.join(root, '.mcp.json')));
+  assert.equal(JSON.parse(read('plugin.json')).mcpServers, undefined);
 });
 
 test('agents avoid the search alias that exposes the reserved file_search tool', () => {

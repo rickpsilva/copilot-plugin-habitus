@@ -27,7 +27,6 @@ copilot plugin install ./copilot-plugin-habitus
 - `plugin.json` (manifest)
 - `agents/` (custom agents)
 - `skills/` (custom skills)
-- `.mcp.json` (MCP servers)
 
 ## VS Code Notes
 
@@ -51,12 +50,7 @@ copilot plugin install ./copilot-plugin-habitus
 
 ## MCP
 
-`.mcp.json` configures:
+The plugin ships no MCP configuration. `Bug Hunter` uses `mcp-habitus-postgres` and `mcp-habitus-api`, which are defined in the Habitus repository's `.vscode/mcp.json`. Install that project's dependencies (`@modelcontextprotocol/sdk`) so the servers start; if they are unavailable, the tools are ignored.
 
-- `plugin-mcp-habitus-postgres`
-- `plugin-mcp-habitus-api`
-
-These point to `~/workspace/habitus/tools/...` and require the corresponding environment variables. Check the MCP server controls and runtime tool names in the selected session; plugin hosts can qualify server names.
-
-Run `npm test` to check agent names and configured MCP namespaces. This does not replace a live delegation test.
+Run `npm test` to check agent names, tool lists, and paths. This does not replace a live delegation test.
 

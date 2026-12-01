@@ -1,6 +1,6 @@
 {
   "name": "copilot-plugin-habitus",
-  "description": "Custom agents, skills, and MCP wiring to help develop the Habitus multi-condominium platform (.NET API, React frontend, PostgreSQL): requirements traceability, code analysis, backend/.NET implementation, frontend/UX implementation, bug fixing, and a full delivery pipeline orchestrator.",
+  "description": "Custom agents and skills to help develop the Habitus multi-condominium platform (.NET API, React frontend, PostgreSQL): requirements traceability, code analysis, backend/.NET implementation, frontend/UX implementation, bug fixing, and a full delivery pipeline orchestrator.",
   "version": "0.2.0",
   "author": {
     "name": "HabitusCond Team"
@@ -8,6 +8,5 @@
   "license": "MIT",
   "keywords": ["habitus", "dotnet", "react", "postgresql", "multi-tenant"],
   "agents": "agents/",
-  "skills": "skills/",
-  "mcpServers": ".mcp.json"
+  "skills": "skills/"
 }
