@@ -11,8 +11,8 @@ Build a compact context snapshot before any implementation, review, or bug-fix t
 
 ## Workflow
 
-0. All Habitus paths in agents and skills are relative to the Habitus repository root (the folder containing `src/`, `docs/`, `tests/`). If the workspace root is a different folder, locate that root first.
-1. Read `README.md` and relevant files under `docs/`.
+0. Locate the Habitus repository root by finding the directory containing `src/`, `docs/`, and `tests/`. All application paths are relative to that root; do not assume there is a nested `habitus/` directory.
+1. Read the Habitus root `README.md` and relevant files under its `docs/` directory.
 2. Map affected layer(s): API, Application, Domain, Infrastructure, `habitus-web` (frontend), tests.
 3. Confirm role rules (`Manager`, `Admin`, `Resident`) and tenant (condominium) boundaries relevant to the task.
 4. Identify the exact files to touch and the tests that must run.

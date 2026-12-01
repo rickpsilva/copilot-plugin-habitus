@@ -27,6 +27,35 @@ test('orchestrator delegates to declared agent names', () => {
   }
 });
 
+test('orchestrator has a bounded fallback when subagents return no usable output', () => {
+  const orchestrator = read('agents/orchestrator.agent.md');
+  assert.match(orchestrator, /retry once/i);
+  assert.match(orchestrator, /orchestrator fallback/i);
+  assert.match(orchestrator, /empty, intent-only, incomplete, or tool-error responses/i);
+  assert.doesNotMatch(orchestrator, /DO NOT silently absorb a stage's work yourself/);
+  assert.doesNotMatch(orchestrator, /DO NOT skip a stage or reorder the pipeline\./);
+});
+
+test('orchestrator selects only the workflow stages needed for the request', () => {
+  const orchestrator = read('agents/orchestrator.agent.md');
+  assert.match(orchestrator, /Workflow Selection/);
+  assert.match(orchestrator, /For an isolated bug/);
+  assert.match(orchestrator, /For a backend-only request/);
+  assert.match(orchestrator, /For requirements-only or design-only requests/);
+  assert.doesNotMatch(orchestrator, /You run the 5-stage pipeline in strict order/);
+});
+
+test('agents explicitly reference existing skills', () => {
+  for (const file of agentFiles) {
+    const agent = read(`agents/${file}`);
+    const match = agent.match(/^skills:\s*\[([^\]]*)\]$/m);
+    assert.ok(match, `${file} must declare its skills in frontmatter`);
+    for (const skill of match[1].split(',').map((value) => value.trim())) {
+      assert.ok(fs.existsSync(path.join(root, 'skills', skill, 'SKILL.md')), `${file}: unknown skill ${skill}`);
+    }
+  }
+});
+
 test('plugin does not ship an MCP config that the runtime rejects', () => {
   assert.ok(!fs.existsSync(path.join(root, '.mcp.json')));
   assert.equal(JSON.parse(read('plugin.json')).mcpServers, undefined);
@@ -48,6 +77,7 @@ test('agents and skills use paths relative to the Habitus repository root', () =
   for (const file of files) {
     assert.doesNotMatch(read(file), /habitus\/(src|docs|tests|tools|README)/, `${file} uses a habitus/ path prefix`);
   }
+  assert.doesNotMatch(read('.github/copilot-instructions.md'), /habitus\/(src|docs|tests|tools)/);
 });
 
 test('requirements agent can execute validation', () => {

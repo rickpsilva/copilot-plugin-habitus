@@ -23,13 +23,13 @@ Keep the Habitus UI visually consistent, responsive, accessible, and pleasant to
 
 1. Load `habitus-context` to confirm affected pages/components and role/tenant behavior.
 2. Identify existing components/patterns to reuse in `src/habitus-web/src`.
-3. Implement responsively, verifying at mobile and desktop widths.
+3. Implement responsively. Verify at mobile, tablet, and desktop widths only when a browser or equivalent viewport tool is available; otherwise inspect responsive rules and report visual verification as not performed.
 4. Verify all async states (loading/empty/error) are implemented.
 5. Confirm no regression to layout consistency elsewhere in the app.
 
 ## Output
 
 - Summary of UI/UX changes.
-- Confirmation of responsive behavior verified (breakpoints checked).
+- Responsive checks performed and breakpoints covered, or an explicit note that visual verification was unavailable.
 - Confirmation of async states (loading/empty/error) covered.
 - Any accessibility considerations addressed.

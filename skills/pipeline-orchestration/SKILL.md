@@ -21,12 +21,12 @@ Coordinate a multi-agent, multi-stage delivery pipeline for a Habitus feature or
 
 ## Workflow
 
-1. Create a todo list with the 5 stages before starting.
-2. Execute stages strictly in order — do not start a stage until the previous one produced a usable output.
-3. Before invoking the next stage's agent, pass forward the relevant output of prior stages (requirements IDs, design decisions, files changed) as context.
-4. Mark each todo item complete only after its stage's output is validated (e.g., requirements exist and are traceable; design decision is clear; code builds; tests pass).
-5. If a later stage reveals a gap in an earlier stage (e.g., missing requirement, wrong design assumption), loop back to that stage's agent instead of improvising in the current stage.
-6. After stage 5, compile a single end-to-end summary.
+1. Select the smallest workflow matching the request. Full pipeline is for end-to-end or genuinely cross-layer changes; isolated bugs, backend-only, frontend-only, requirements-only, and design-only tasks use only their owning stages and necessary validation.
+2. Create todos only for selected stages and run them in order.
+3. Pass forward relevant validated context only; avoid repeating unrelated repository analysis in each stage.
+4. Treat empty, intent-only, incomplete output, and tool errors as failed delegation. Retry once with a narrower task; if it fails again, use the orchestrator's tools as a clearly disclosed, validated fallback.
+5. Inspect implementation diffs and tests. Preserve pre-existing user changes and restore only unintended edits made during the current stage.
+6. Report only selected stages. State unavailable tools and unperformed checks explicitly.
 
 ## Output
 

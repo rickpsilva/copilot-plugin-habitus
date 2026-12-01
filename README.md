@@ -5,7 +5,8 @@ Copilot CLI plugin for developing Habitus (backend .NET, frontend React, Postgre
 ## Quick Start
 
 ```bash
-copilot plugin install ./copilot-plugin-habitus
+cd /path/to/copilot-plugin-habitus
+copilot plugin install .
 copilot plugin list
 ```
 
@@ -16,11 +17,15 @@ In chat/CLI, verify loading:
 /skills list
 ```
 
-After any plugin change, reinstall (components are cached):
+### Plugin Cache and Refresh
+
+Yes, installed plugins are cached. The CLI uses its cached copy, so reinstall from the local source after changing files:
 
 ```bash
-copilot plugin install ./copilot-plugin-habitus
+copilot plugin install .
 ```
+
+In VS Code, a plugin installed from a source has its own plugin inventory and cached installation. Use **Chat: Update Plugins** (or the update action in Agent Customizations) to refresh installed plugins, then start a new Copilot session. A directory registered with `chat.pluginLocations` is for live development; it reads the registered directory, so save changes and start a fresh session instead of reinstalling. The CLI and VS Code plugin inventories are separate: refresh a plugin in the same client and harness where it was installed.
 
 ## What This Plugin Loads
 
@@ -30,7 +35,7 @@ copilot plugin install ./copilot-plugin-habitus
 
 ## VS Code Notes
 
-- Install the local folder with **Chat: Install Plugin Source**, or register it with `chat.pluginLocations` while developing. Select the Copilot harness and start a fresh session after changes.
+- Install the local folder with **Chat: Install Plugin Source**, or register it with `chat.pluginLocations` while developing. Select the Copilot harness and use the cache instructions above after changes.
 - Confirm the plugin and its agents are enabled in **Chat: Open Customizations**. Test a small, read-only delegation to `Requirements Architect` and inspect the subagent's tool activity.
 - The orchestrator's `agents` allowlist applies to the Local harness only. Copilot uses native delegation and does not enforce that allowlist; the pipeline instructions still name the intended agents.
 - Agents list `search/codebase`, `search/textSearch` and `search/listDirectory` instead of the `search` alias: the alias exposes `file_search`, which the model API rejects (`400 Invalid Value: 'tools' ... reserved namespace 'file_search'`).

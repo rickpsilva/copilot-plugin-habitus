@@ -2,17 +2,19 @@
 
 This workspace is a Copilot customization plugin built to help develop the **Habitus** application: a multi-condominium management platform with a .NET 10 API backend, a React frontend, and PostgreSQL.
 
-It is designed to be opened **alongside the `habitus` repository** (as a sibling folder). Agents in this plugin read and edit files under the `habitus` folder; this plugin folder only holds the Copilot customization assets (agents, skills, instructions, prompts).
+It can be opened alongside the Habitus repository or installed as a plugin. When working on application code, locate the Habitus repository root by finding the directory that contains `src/`, `docs/`, and `tests/`; do not assume the application is in a nested `habitus/` directory. The plugin repository contains the Copilot customization assets.
 
 The folder layout follows the official [Copilot CLI plugin structure](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating#plugin-structure): `agents/` and `skills/` live at the plugin root (declared in `plugin.json`), not under `.github/`. Only VS Code-specific assets (`copilot-instructions.md`, `instructions/`, `prompts/`) stay under `.github/`, since those are not part of the CLI plugin component schema.
 
 ## About Habitus (target application)
 
-- Backend: `habitus/src/Habitus.Api`, `habitus/src/Habitus.Application`, `habitus/src/Habitus.Domain`, `habitus/src/Habitus.Infrastructure`
-- Frontend: `habitus/src/habitus-web` (React + TypeScript)
+- Resolve all `src/`, `docs/`, and `tests/` paths from the Habitus repository root, identified by those directories. The plugin and Habitus repositories may be sibling folders; do not assume a nested `habitus/` directory.
+
+- Backend: `src/Habitus.Api`, `src/Habitus.Application`, `src/Habitus.Domain`, `src/Habitus.Infrastructure`
+- Frontend: `src/habitus-web` (React + TypeScript)
 - Database: PostgreSQL
-- Tests: `habitus/tests/Habitus.Tests`, `habitus/tests/Habitus.Api.IntegrationTests`
-- Requirements docs: `habitus/docs/Requirements` (filterable HTML with diagrams)
+- Tests: `tests/Habitus.Tests`, `tests/Habitus.Api.IntegrationTests`
+- Requirements docs: `docs/Requirements` (filterable HTML with diagrams)
 - Roles: `Manager`, `Admin`, `Resident`
 - Core domain rule: **strict multi-condominium isolation** — no cross-tenant data leakage, ever.
 
