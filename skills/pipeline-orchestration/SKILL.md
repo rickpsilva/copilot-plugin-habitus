@@ -13,11 +13,11 @@ Coordinate a multi-agent, multi-stage delivery pipeline for a Habitus feature or
 
 | Step | Goal | Agent |
 |---|---|---|
-| 1 | Analyze/create architecture & software requirements (traceability + quality criteria) | `requirements-architect` |
-| 2 | Analyze the codebase and decide the optimal implementation approach | `fullstack-code-analyst` |
-| 3 | Implement and develop the backend | `senior-dotnet-developer` |
-| 4 | Implement and develop the frontend | `ux-frontend-designer` |
-| 5 | Test and validate system functionality | `bug-hunter` (with `senior-dotnet-developer` for any missing unit tests) |
+| 1 | Analyze/create architecture & software requirements (traceability + quality criteria) | `Requirements Architect` |
+| 2 | Analyze the codebase and decide the optimal implementation approach | `Fullstack Code Analyst` |
+| 3 | Implement and develop the backend | `Senior .NET Developer` |
+| 4 | Implement and develop the frontend | `UX Frontend Designer` |
+| 5 | Test and validate system functionality | `Bug Hunter` (with `Senior .NET Developer` for any missing unit tests) |
 
 ## Workflow
 

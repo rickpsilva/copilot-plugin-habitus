@@ -31,6 +31,10 @@ copilot plugin install ./copilot-plugin-habitus
 
 ## VS Code Notes
 
+- Install the local folder with **Chat: Install Plugin Source**, or register it with `chat.pluginLocations` while developing. Select the Copilot harness and start a fresh session after changes.
+- Confirm the plugin and its agents are enabled in **Chat: Open Customizations**. Test a small, read-only delegation to `Requirements Architect` and inspect the subagent's tool activity.
+- The orchestrator's `agents` allowlist applies to the Local harness only. Copilot uses native delegation and does not enforce that allowlist; the pipeline instructions still name the intended agents.
+- If a request fails with HTTP 400, inspect the exact provider error and selected model/tool inventory; agent discovery alone does not establish that the model accepts the advertised tools. Retry in a fresh session after updating the plugin, and include the error and harness/model when reporting a failure.
 - `.github/copilot-instructions.md`, `.github/instructions/`, and `.github/prompts/` are VS Code customizations.
 - Root-level `agents/` and `skills/` follow the official Copilot CLI plugin structure.
 - If you only open the folder in VS Code (without plugin install), those root-level `agents/` and `skills/` may not auto-load by convention.
@@ -48,8 +52,10 @@ copilot plugin install ./copilot-plugin-habitus
 
 `.mcp.json` configures:
 
-- `mcp-habitus-postgres`
-- `mcp-habitus-api`
+- `plugin-mcp-habitus-postgres`
+- `plugin-mcp-habitus-api`
 
-These assume `habitus` is a sibling folder (`../habitus/...`).
+These point to `~/workspace/habitus/tools/...` and require the corresponding environment variables. Check the MCP server controls and runtime tool names in the selected session; plugin hosts can qualify server names.
+
+Run `npm test` to check agent names and configured MCP namespaces. This does not replace a live delegation test.
 

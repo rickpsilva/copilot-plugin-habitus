@@ -7,7 +7,7 @@ description: "Use when writing or reviewing .NET/C# code for the Habitus backend
 
 ## Purpose
 
-Guide implementation and review of Habitus backend (.NET 8) code so it is correct, secure, minimal, and cheap to run.
+Guide implementation and review of Habitus backend .NET code so it is correct, secure, minimal, and cheap to run. Check the target framework in the project before choosing APIs.
 
 ## Design Principles
 
